@@ -1,7 +1,6 @@
 # Vector Client SDK for PHP
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/upstash/vector.svg?style=flat-square)](https://packagist.org/packages/upstash/vector)
-[![Tests](https://img.shields.io/github/actions/workflow/status/upstash/vector-php/run-tests.yml?branch=master&label=tests&style=flat-square)](https://github.com/upstash/vector-php/actions/workflows/run-tests.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/upstash/vector.svg?style=flat-square)](https://packagist.org/packages/upstash/vector)
 
 Upstash Vector is an HTTP serverless Vector Database.
@@ -22,7 +21,16 @@ composer require upstash/vector
 
 ### Create Index
 
-Create a new index on [Upstash](https://console.upstash.com/vector)
+If you are using an AI agent, give it this prompt:
+
+```
+Read https://upstash.com/get-started.md and set up Upstash,
+then create a Vector index and add its credentials to my .env
+```
+
+This connects the [Upstash MCP server](https://upstash.com/docs/agent-resources/mcp) and installs the Upstash skills.
+
+To do it by hand instead, create an index in the [Upstash Console](https://console.upstash.com/vector). See [Create an Index](https://upstash.com/docs/vector/overall/getstarted#create-an-index) in the docs for the steps.
 
 ## Usage
 
