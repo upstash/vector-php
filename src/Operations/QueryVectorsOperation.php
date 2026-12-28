@@ -4,6 +4,7 @@ namespace Upstash\Vector\Operations;
 
 use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Operations\Concerns\MapsVectorMatches;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
@@ -18,6 +19,7 @@ use Upstash\Vector\VectorQueryResult;
 final readonly class QueryVectorsOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
     use MapsVectorMatches;
 
     public function __construct(
@@ -27,11 +29,7 @@ final readonly class QueryVectorsOperation
 
     public function query(VectorQuery $query): VectorQueryResult
     {
-        $namespace = trim($this->namespace);
-        $path = '/query';
-        if ($namespace !== '') {
-            $path = "/query/$namespace";
-        }
+        $path = $this->buildPath('/query', $this->namespace);
 
         $request = new TransporterRequest(
             contentType: ContentType::JSON,

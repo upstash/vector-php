@@ -4,6 +4,7 @@ namespace Upstash\Vector\Operations;
 
 use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
 use Upstash\Vector\Transporter\TransporterRequest;
@@ -15,6 +16,7 @@ use Upstash\Vector\VectorUpsert;
 final readonly class UpsertVectorOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
 
     public function __construct(private string $namespace, private TransporterInterface $transporter) {}
 
@@ -45,11 +47,7 @@ final readonly class UpsertVectorOperation
      */
     private function createRequest(array $data): TransporterRequest
     {
-        $namespace = trim($this->namespace);
-        $path = '/upsert';
-        if ($namespace !== '') {
-            $path = "/upsert/$namespace";
-        }
+        $path = $this->buildPath('/upsert', $this->namespace);
 
         return new TransporterRequest(
             contentType: ContentType::JSON,

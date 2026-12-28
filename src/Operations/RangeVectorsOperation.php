@@ -5,6 +5,7 @@ namespace Upstash\Vector\Operations;
 use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Iterators\VectorRangeIterator;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Operations\Concerns\MapsVectorMatches;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
@@ -19,6 +20,7 @@ use Upstash\Vector\VectorRangeResult;
 final readonly class RangeVectorsOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
     use MapsVectorMatches;
 
     public function __construct(private string $namespace, private TransporterInterface $transporter) {}
@@ -46,12 +48,7 @@ final readonly class RangeVectorsOperation
 
     private function getPath(): string
     {
-        $namespace = trim($this->namespace);
-        if ($namespace !== '') {
-            return "/range/$namespace";
-        }
-
-        return '/range';
+        return $this->buildPath('/range', $this->namespace);
     }
 
     private function transformResponse(TransporterResponse $response, VectorRange $range): VectorRangeResult

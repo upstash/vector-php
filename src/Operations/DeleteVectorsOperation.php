@@ -8,6 +8,7 @@ use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Contracts\VectorIdentifierInterface;
 use Upstash\Vector\Exceptions\OperationFailedException;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
 use Upstash\Vector\Transporter\TransporterRequest;
@@ -22,6 +23,7 @@ use Upstash\Vector\VectorDeleteResult;
 final readonly class DeleteVectorsOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
 
     public function __construct(private string $namespace, private TransporterInterface $transporter) {}
 
@@ -49,12 +51,7 @@ final readonly class DeleteVectorsOperation
 
     private function getPath(): string
     {
-        $namespace = trim($this->namespace);
-        if ($namespace === '') {
-            return '/delete';
-        }
-
-        return "/delete/$namespace";
+        return $this->buildPath('/delete', $this->namespace);
     }
 
     /**
