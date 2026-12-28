@@ -1,5 +1,7 @@
 <?php
 
+use NunoMaduro\Collision\Provider;
+
 require __DIR__.'/../vendor/autoload.php';
 
-(new \NunoMaduro\Collision\Provider)->register();
+(new Provider)->register();
