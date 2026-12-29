@@ -32,7 +32,7 @@ class ResetAllNamespacesTest extends TestCase
             new VectorUpsert(id: '2', vector: [4, 5]),
             new VectorUpsert(id: '3', vector: [7, 8]),
         ]);
-        $this->waitForIndex($this->index);
+        $this->waitForIndex($this->index, 3);
 
         // Act
         $this->index->resetAll();

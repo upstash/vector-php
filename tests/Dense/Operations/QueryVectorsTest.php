@@ -53,7 +53,7 @@ class QueryVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->getSampleVectors());
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->query(new VectorQuery(
@@ -73,7 +73,7 @@ class QueryVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->getSampleVectors());
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->query(new VectorQuery(
@@ -89,7 +89,7 @@ class QueryVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->getSampleVectors());
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->query(new VectorQuery(
@@ -107,7 +107,7 @@ class QueryVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->getSampleVectors());
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->query(new VectorQuery(
@@ -126,7 +126,7 @@ class QueryVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->getSampleVectors());
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->query(new VectorQuery(

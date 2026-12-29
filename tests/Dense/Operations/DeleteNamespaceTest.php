@@ -27,7 +27,7 @@ class DeleteNamespaceTest extends TestCase
     {
         // Arrange
         $this->namespace->upsert(new VectorUpsert('1', [1, 2]));
-        $this->waitForIndex($this->index);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->deleteNamespace();

@@ -19,7 +19,7 @@ class FetchRandomVectorTest extends TestCase
             id: '1',
             vector: [0.1, 0.1],
         ));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $result = $this->namespace->random();

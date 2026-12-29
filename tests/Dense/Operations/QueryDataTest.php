@@ -30,7 +30,7 @@ class QueryDataTest extends TestCase
             ),
         ]);
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $results = $this->namespace->queryData(new DataQuery(
             data: 'What is the capital of France?',

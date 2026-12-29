@@ -24,7 +24,7 @@ class DeleteVectorsOperationTest extends TestCase
             new VectorUpsert('id-2', vector: createRandomVector(2)),
             new VectorUpsert('id-3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $result = $this->namespace->delete([
             'id-1',
@@ -43,7 +43,7 @@ class DeleteVectorsOperationTest extends TestCase
             new VectorUpsert('id-2', vector: createRandomVector(2)),
             new VectorUpsert('id-3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $result = $this->namespace->delete('id-1');
 
@@ -60,7 +60,7 @@ class DeleteVectorsOperationTest extends TestCase
             new VectorUpsert('id-2', vector: createRandomVector(2)),
             new VectorUpsert('id-3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $queryResult = $this->namespace->query(new VectorQuery(
             vector: $vector,
@@ -79,7 +79,7 @@ class DeleteVectorsOperationTest extends TestCase
             new VectorUpsert('users:2', vector: createRandomVector(2)),
             new VectorUpsert('posts:1', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $result = $this->namespace->delete(new VectorDeleteByPrefix(
             prefix: 'users:',
@@ -114,7 +114,7 @@ class DeleteVectorsOperationTest extends TestCase
                 ],
             ),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $result = $this->namespace->delete(new VectorDeleteByMetadataFilter(
             filter: 'salary > 1000',

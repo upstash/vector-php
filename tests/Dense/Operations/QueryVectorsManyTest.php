@@ -44,7 +44,7 @@ class QueryVectorsManyTest extends TestCase
                 data: 'Berlin',
             ),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $results = $this->namespace->queryMany([
             new VectorQuery(
@@ -95,7 +95,7 @@ class QueryVectorsManyTest extends TestCase
                 data: 'Berlin',
             ),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $results = $this->namespace->queryMany([
             'query1' => new VectorQuery(
@@ -145,7 +145,7 @@ class QueryVectorsManyTest extends TestCase
                 data: 'Berlin',
             ),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         [$query1, $query2] = $this->namespace->queryMany([
             new VectorQuery(

@@ -16,7 +16,7 @@ class UpsertDataTest extends TestCase
     {
         $this->namespace->upsertData(new DataUpsert('1', 'The capital of Japan is Tokyo'));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $info = $this->namespace->getNamespaceInfo();
 
@@ -31,7 +31,7 @@ class UpsertDataTest extends TestCase
             new DataUpsert('3', 'The capital of Germany is Berlin'),
         ]);
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         $info = $this->namespace->getNamespaceInfo();
 
