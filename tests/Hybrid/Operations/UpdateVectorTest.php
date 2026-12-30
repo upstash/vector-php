@@ -34,7 +34,7 @@ class UpdateVectorTest extends TestCase
             new VectorUpsert('5', vector: createRandomVector(dimensions: 384), sparseVector: $sparseVector),
         ]);
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 5);
 
         $updatedVector = createRandomVector(dimensions: 384);
 
@@ -69,7 +69,7 @@ class UpdateVectorTest extends TestCase
             metadata: ['foo' => 'bar', 'baz' => 'qux'],
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->update(new VectorUpdate(
@@ -97,7 +97,7 @@ class UpdateVectorTest extends TestCase
             metadata: ['foo' => 'bar', 'baz' => 'qux'],
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->update(new VectorUpdate(

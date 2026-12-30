@@ -26,7 +26,7 @@ class UpdateVectorTest extends TestCase
             new VectorUpsert('5', [0.5, 0.5]),
         ]);
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 5);
 
         // Act
         $this->namespace->update(new VectorUpdate('1', [0.6, 0.6]));
@@ -46,7 +46,7 @@ class UpdateVectorTest extends TestCase
             metadata: ['foo' => 'bar', 'baz' => 'qux'],
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->update(new VectorUpdate(
@@ -71,7 +71,7 @@ class UpdateVectorTest extends TestCase
             metadata: ['foo' => 'bar', 'baz' => 'qux'],
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->update(new VectorUpdate(

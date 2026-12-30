@@ -9,7 +9,7 @@ use Upstash\Vector\VectorRange;
 use Upstash\Vector\VectorRangeResult;
 
 /**
- * @implements \Iterator<string, VectorMatch>
+ * @implements Iterator<string, VectorMatch>
  */
 class VectorRangeIterator implements Iterator
 {

@@ -4,6 +4,7 @@ namespace Upstash\Vector\Operations;
 
 use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
 use Upstash\Vector\Transporter\TransporterRequest;
@@ -12,6 +13,7 @@ use Upstash\Vector\VectorUpdate;
 final readonly class UpdateVectorOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
 
     public function __construct(private string $namespace, private TransporterInterface $transporter) {}
 
@@ -31,11 +33,6 @@ final readonly class UpdateVectorOperation
 
     private function getPath(): string
     {
-        $namespace = trim($this->namespace);
-        if ($namespace !== '') {
-            return "/update/$namespace";
-        }
-
-        return '/update';
+        return $this->buildPath('/update', $this->namespace);
     }
 }

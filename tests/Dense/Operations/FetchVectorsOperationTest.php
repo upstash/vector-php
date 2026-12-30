@@ -24,7 +24,7 @@ class FetchVectorsOperationTest extends TestCase
             new VectorUpsert(id: 'user:2', vector: createRandomVector(2)),
             new VectorUpsert(id: 'test:3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->fetch(new VectorFetchByPrefix(
@@ -45,7 +45,7 @@ class FetchVectorsOperationTest extends TestCase
             new VectorUpsert(id: '2', vector: createRandomVector(2)),
             new VectorUpsert(id: '3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->fetch(new VectorFetch(
@@ -66,7 +66,7 @@ class FetchVectorsOperationTest extends TestCase
             new VectorUpsert(id: '2', vector: createRandomVector(2)),
             new VectorUpsert(id: '3', vector: createRandomVector(2)),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $results = $this->namespace->fetch(new VectorFetch(

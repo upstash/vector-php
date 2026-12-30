@@ -38,7 +38,7 @@ class GetNamespaceInfoTest extends TestCase
             new VectorUpsert(id: '2', vector: [4, 5]),
             new VectorUpsert(id: '3', vector: [7, 8]),
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 3);
 
         // Act
         $info = $this->namespace->getNamespaceInfo();

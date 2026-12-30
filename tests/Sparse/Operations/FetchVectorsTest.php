@@ -23,7 +23,7 @@ class FetchVectorsTest extends TestCase
                 values: [5, 6, 7],
             ),
         ));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $results = $this->namespace->fetch(new VectorFetch(
             ids: ['1'],

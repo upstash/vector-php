@@ -22,7 +22,7 @@ class UpsertVectorTest extends TestCase
                 values: [1, 2],
             ),
         ));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $info = $this->namespace->getNamespaceInfo();
 
@@ -42,7 +42,7 @@ class UpsertVectorTest extends TestCase
             )),
         ]);
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 2);
 
         $info = $this->namespace->getNamespaceInfo();
 

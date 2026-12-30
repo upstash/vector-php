@@ -16,7 +16,7 @@ class ResetNamespaceTest extends TestCase
     {
         // Arrange
         $this->namespace->upsert(new VectorUpsert('1', [0.1, 0.1]));
-        $this->waitForIndex($this->index);
+        $this->waitForIndex($this->namespace, 1);
 
         // Act
         $this->namespace->reset();

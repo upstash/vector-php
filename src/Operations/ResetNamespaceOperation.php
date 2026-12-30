@@ -4,6 +4,7 @@ namespace Upstash\Vector\Operations;
 
 use Upstash\Vector\Contracts\TransporterInterface;
 use Upstash\Vector\Operations\Concerns\AssertsApiResponseErrors;
+use Upstash\Vector\Operations\Concerns\BuildsNamespacePath;
 use Upstash\Vector\Transporter\ContentType;
 use Upstash\Vector\Transporter\Method;
 use Upstash\Vector\Transporter\TransporterRequest;
@@ -14,15 +15,13 @@ use Upstash\Vector\Transporter\TransporterRequest;
 final readonly class ResetNamespaceOperation
 {
     use AssertsApiResponseErrors;
+    use BuildsNamespacePath;
 
     public function __construct(private string $namespace, private TransporterInterface $transporter) {}
 
     public function reset(): void
     {
-        $path = '/reset';
-        if (trim($this->namespace) !== '') {
-            $path = "/reset/$this->namespace";
-        }
+        $path = $this->buildPath('/reset', $this->namespace);
 
         $request = new TransporterRequest(
             contentType: ContentType::JSON,

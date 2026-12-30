@@ -6,14 +6,21 @@ use Upstash\Vector\Contracts\IndexNamespaceInterface;
 
 trait WaitsForIndex
 {
-    private function waitForIndex(IndexNamespaceInterface $namespace): void
+    /**
+     * Writes are applied asynchronously, so wait until all of them are readable.
+     */
+    private function waitForIndex(IndexNamespaceInterface $namespace, int $expectedCount): void
     {
-        usleep(100_000); // 0.1 seconds
-        $info = $namespace->getNamespaceInfo();
+        $deadline = microtime(true) + 30;
 
-        while ($info->pendingVectorCount > 0) {
-            usleep(300_000); // 0.3 seconds
+        do {
             $info = $namespace->getNamespaceInfo();
-        }
+            if ($info->vectorCount >= $expectedCount && $info->pendingVectorCount === 0) {
+                return;
+            }
+            usleep(200_000); // 0.2 seconds
+        } while (microtime(true) < $deadline);
+
+        $this->fail("Expected {$expectedCount} vectors, got {$info->vectorCount} ({$info->pendingVectorCount} pending).");
     }
 }

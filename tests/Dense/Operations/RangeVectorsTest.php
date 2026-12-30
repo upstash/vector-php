@@ -53,7 +53,7 @@ class RangeVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->generateUpserts(100));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Act
@@ -71,7 +71,7 @@ class RangeVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->generateUpserts(100));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Act
@@ -95,7 +95,7 @@ class RangeVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->generateUpserts(100));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Act
@@ -119,7 +119,7 @@ class RangeVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->generateUpserts(100));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Arrange
@@ -150,7 +150,7 @@ class RangeVectorsTest extends TestCase
     {
         // Arrange
         $this->namespace->upsertMany($this->generateUpserts(100));
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Arrange
@@ -181,7 +181,7 @@ class RangeVectorsTest extends TestCase
             ...$this->generateUpserts(50), // ids: 0, 1, ..., 49
             ...$this->generatePrefixedUpserts(50), // ids: prefix-0, prefix-1, ..., prefix-49
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Act
@@ -208,7 +208,7 @@ class RangeVectorsTest extends TestCase
             ...$this->generateUpserts(50), // ids: 0, 1, ..., 49
             ...$this->generatePrefixedUpserts(50), // ids: prefix-0, prefix-1, ..., prefix-49
         ]);
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 100);
 
         $memory = $this->measureMemory(function () {
             // Arrange

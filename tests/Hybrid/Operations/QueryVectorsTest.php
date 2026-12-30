@@ -29,7 +29,7 @@ class QueryVectorsTest extends TestCase
             ),
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $vectors = $this->namespace->query(new VectorQuery(
             vector: $vector,
@@ -55,7 +55,7 @@ class QueryVectorsTest extends TestCase
             ),
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $vectors = $this->namespace->query(new VectorQuery(
             sparseVector: new SparseVector(
@@ -82,7 +82,7 @@ class QueryVectorsTest extends TestCase
             ),
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $vectors = $this->namespace->query(new VectorQuery(
             vector: $vector,
@@ -106,7 +106,7 @@ class QueryVectorsTest extends TestCase
             ),
         ));
 
-        $this->waitForIndex($this->namespace);
+        $this->waitForIndex($this->namespace, 1);
 
         $vectors = $this->namespace->query(new VectorQuery(
             vector: $vector,
